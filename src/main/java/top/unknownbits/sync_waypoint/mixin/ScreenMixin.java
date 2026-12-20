@@ -37,8 +37,12 @@ public abstract class ScreenMixin {
     private void justSendTheChat(Logger logger, String loggingMessage, Object clickEventContent) {
         // message.charAt(0) != '/'
         String message = (String) clickEventContent;
-        if (!Config.TextClick) return;
-        if (message.startsWith("xaero_waypoint_add:"))
-            this.client.player.networkHandler.sendChatMessage(message);
+        if (Config.TextClick && message.startsWith("xaero_waypoint_add:")) {
+            if (this.client != null && this.client.player != null) {
+                this.client.player.networkHandler.sendChatMessage(message);
+            }
+            return;
+        }
+        logger.error(loggingMessage, clickEventContent);
     }
 }

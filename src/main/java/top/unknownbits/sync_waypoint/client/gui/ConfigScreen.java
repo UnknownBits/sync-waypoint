@@ -30,7 +30,7 @@ public class ConfigScreen extends Screen {
         GridWidget gridWidget = new GridWidget();
         gridWidget.getMainPositioner().marginX(5).marginBottom(4).alignHorizontalCenter();
         GridWidget.Adder adder = gridWidget.createAdder(2);
-        adder.add(CyclingButtonWidget.onOffBuilder(Config.TextClick).build(0, 0, 150, 20, Text.translatable("settings.waypoints.link-plus"), (button, value) -> Config.TextClick = !Config.TextClick), 2);
+        adder.add(CyclingButtonWidget.onOffBuilder(Config.TextClick).build(0, 0, 150, 20, Text.translatable("sync-waypoint.settings.link-plus"), (button, value) -> Config.TextClick = value), 2);
         adder.add(ButtonWidget.builder(Text.translatable("gui.back"), (button) -> {
             if (this.client != null) this.client.setScreen(this.parent);
         }).build(), 2);
