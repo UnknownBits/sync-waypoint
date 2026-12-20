@@ -8,7 +8,9 @@ import top.unknownbits.sync_waypoint.util.DataStorage;
 public class ShareMessageEvents {
     public static void register(SignedMessage message, ServerPlayerEntity sender) {
         var content = message.getContent().getString();
-        Waypoint wp = Waypoint.of(content,sender.getGameProfile());
+        Waypoint wp = Waypoint.of(content, sender.getGameProfile());
+        if (wp == null) return;
         DataStorage.getInstance().getWaypointList().add(wp);
+        DataStorage.getInstance().save();
     }
 }

@@ -12,6 +12,7 @@ import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import top.unknownbits.sync_waypoint.commands.Waypoints;
 import top.unknownbits.sync_waypoint.events.ShareMessageEvents;
+import top.unknownbits.sync_waypoint.util.DataStorage;
 
 public class SyncWaypoint implements ModInitializer {
 
@@ -26,6 +27,7 @@ public class SyncWaypoint implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        DataStorage.getInstance().load();
         CommandRegistrationCallback.EVENT.register(SyncWaypoint::CommandsRegister);
         ServerMessageEvents.CHAT_MESSAGE.register(SyncWaypoint::EventsRegister);
     }
